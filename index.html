@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ÉCUME DE L'ESPACE-TEMPS | Accueil</title>
+    <style>
+        /* --- CONFIGURATION GLOBALE --- */
+        :root {
+            --bg-deep: #050508;
+            --text-main: #e0e0e0;
+            
+            /* Couleurs des Niveaux */
+            --lvl-1: #00f5d4; /* Cyan */
+            --lvl-2: #ff2a6d; /* Rouge */
+            --lvl-3: #ffcc00; /* Or */
+            --lvl-4: #9d4edd; /* Violet */
+            
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-head: 'Impact', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
+            min-height: 100vh;
+        }
+
+        /* --- ANIMATION DE FOND (ETOILES/PARTICULES) --- */
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent; z-index: -1;
+            animation: starMove 100s linear infinite;
+            opacity: 0.5;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0));
+            background-size: 200px 200px;
+        }
+        @keyframes starMove { from {transform: translateY(0);} to {transform: translateY(-200px);} }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 80vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 2rem;
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            font-size: clamp(3rem, 10vw, 6rem);
+            background: linear-gradient(45deg, var(--lvl-1), var(--lvl-4), var(--lvl-2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0, 245, 212, 0.3);
+            animation: titlePulse 5s infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 1.5rem; max-width: 600px; margin-bottom: 3rem; opacity: 0.8;
+        }
+
+        .start-btn {
+            padding: 1rem 3rem;
+            font-size: 1.2rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--bg-deep); background: var(--lvl-1);
+            border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 20px var(--lvl-1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .start-btn:hover { transform: scale(1.1); box-shadow: 0 0 40px var(--lvl-1); background: white; }
+
+        /* --- GRID NAVIGATION --- */
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 4rem 2rem;
+        }
+
+        .level-section { margin-bottom: 6rem; }
+        
+        .level-title {
+            font-family: var(--font-head); font-size: 2.5rem; margin-bottom: 2rem;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .level-line { height: 4px; flex-grow: 1; background: #333; border-radius: 2px; }
+
+        .card-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+        }
+
+        /* --- CARDS (GLASSMORPHISM) --- */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px; padding: 2rem;
+            text-decoration: none; color: var(--text-main);
+            transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+            position: relative; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .card-number {
+            font-family: var(--font-head); font-size: 3rem; opacity: 0.1;
+            position: absolute; top: -10px; right: 10px; transition: 0.4s;
+        }
+        .card:hover .card-number { opacity: 0.4; transform: scale(1.2); }
+
+        .card h3 { font-family: var(--font-head); font-size: 1.8rem; margin-bottom: 1rem; z-index: 2; }
+        .card p { font-size: 0.95rem; opacity: 0.7; z-index: 2; }
+
+        /* Couleurs spécifiques au survol */
+        .l1 .card:hover { box-shadow: 0 0 30px rgba(0, 245, 212, 0.2); border-color: var(--lvl-1); }
+        .l1 .card:hover h3, .l1 .card:hover .card-number { color: var(--lvl-1); }
+
+        .l2 .card:hover { box-shadow: 0 0 30px rgba(255, 42, 109, 0.2); border-color: var(--lvl-2); }
+        .l2 .card:hover h3, .l2 .card:hover .card-number { color: var(--lvl-2); }
+
+        .l3 .card:hover { box-shadow: 0 0 30px rgba(255, 204, 0, 0.2); border-color: var(--lvl-3); }
+        .l3 .card:hover h3, .l3 .card:hover .card-number { color: var(--lvl-3); }
+
+        .l4 .card:hover { box-shadow: 0 0 30px rgba(157, 78, 221, 0.2); border-color: var(--lvl-4); }
+        .l4 .card:hover h3, .l4 .card:hover .card-number { color: var(--lvl-4); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center; padding: 4rem; border-top: 1px solid #222; color: #666; margin-top: 4rem;
+        }
+
+        @keyframes titlePulse { from { filter: brightness(1); } to { filter: brightness(1.3); } }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .level-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <header>
+        <h1>L'ÉCUME DE<br>L'ESPACE-TEMPS</h1>
+        <p class="subtitle">Une exploration interactive des mystères de la physique quantique, du vide aux trous noirs.</p>
+        <a href="#modules" class="start-btn">Commencer le voyage</a>
+    </header>
+
+    <div class="nav-container" id="modules">
+
+        <div class="level-section l1">
+            <div class="level-title" style="color: var(--lvl-1);">
+                NIVEAU I : LES BASES <div class="level-line" style="background: var(--lvl-1);"></div>
+            </div>
+            <div class="card-grid">
+                <a href="article1.html" class="card">
+                    <div class="card-number">01</div>
+                    <h3>La Fin du Vide</h3>
+                    <p>Découvrez pourquoi le vide n'existe pas et comment les champs quantiques remplissent l'univers.</p>
+                </a>
+                <a href="article2.html" class="card">
+                    <div class="card-number">02</div>
+                    <h3>Banque Heisenberg</h3>
+                    <p>Le principe d'incertitude et le mécanisme de "crédit d'énergie" qui permet la création de matière.</p>
+                </a>
+                <a href="article3.html" class="card">
+                    <div class="card-number">03</div>
+                    <h3>Les Fantômes</h3>
+                    <p>Comprendre les particules virtuelles et les diagrammes de Feynman : la force est un échange.</p>
+                </a>
+                <a href="article4.html" class="card">
+                    <div class="card-number">04</div>
+                    <h3>Effet Casimir</h3>
+                    <p>La preuve expérimentale. Quand le "rien" devient assez fort pour déplacer des plaques de métal.</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="level-section l2">
+            <div class="level-title" style="color: var(--lvl-2);">
+                NIVEAU II : L'INFLUENCE <div class="level-line" style="background: var(--lvl-2);"></div>
+            </div>
+            <div class="card-grid">
+                <a href="article5.html" class="card">
+                    <div class="card-number">05</div>
+                    <h3>L'Écrantage</h3>
+                    <p>Comment le vide polarisé forme un bouclier autour de l'électron et masque sa vraie charge.</p>
+                </a>
+                <a href="article6.html" class="card">
+                    <div class="card-number">06</div>
+                    <h3>Décalage de Lamb</h3>
+                    <p>L'erreur de mesure historique qui a prouvé que l'électron "tremble" dans le vide.</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="level-section l3">
+            <div class="level-title" style="color: var(--lvl-3);">
+                NIVEAU III : LES FONDATIONS <div class="level-line" style="background: var(--lvl-3);"></div>
+            </div>
+            <div class="card-grid">
+                <a href="article7.html" class="card">
+                    <div class="card-number">07</div>
+                    <h3>Le Champ de Higgs</h3>
+                    <p>La "mélasse cosmique". Pourquoi les particules ont-elles une masse et pourquoi le photon n'en a pas ?</p>
+                </a>
+                <a href="article8.html" class="card">
+                    <div class="card-number">08</div>
+                    <h3>Gravité Quantique</h3>
+                    <p>Le dernier défi. Théorie des Cordes vs Gravité à Boucles : la guerre pour l'unification.</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="level-section l4">
+            <div class="level-title" style="color: var(--lvl-4);">
+                CONCLUSION <div class="level-line" style="background: var(--lvl-4);"></div>
+            </div>
+            <div class="card-grid">
+                <a href="article9.html" class="card" style="grid-column: 1 / -1; text-align: center; border-color: var(--lvl-4);">
+                    <div class="card-number">∞</div>
+                    <h3>Les 3 Fondations du Réel</h3>
+                    <p>Synthèse philosophique : Le réel est-il un Champ, une Géométrie, ou de l'Information pure ?</p>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2024 - Bibliothèque Scientifique Interactive</p>
+    </footer>
+
+</body>
+</html>

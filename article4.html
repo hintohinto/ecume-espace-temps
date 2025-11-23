@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article 4 : L'Effet Casimir - La Preuve</title>
+    <style>
+        /* --- CHARTE GRAPHIQUE (Style Dark/Néon) --- */
+        :root {
+            --bg-color: #050508;
+            --text-color: #e0e0e0;
+            --accent-purple: #9d4edd; /* Pour le chaos */
+            --accent-cyan: #00f5d4;   /* Pour l'ordre/résonance */
+            --force-red: #ff2a6d;      /* Pour la force de pression */
+            --glass: rgba(255, 255, 255, 0.04);
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-title: 'Impact', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        h1, h2, h3 { font-family: var(--font-title); text-transform: uppercase; letter-spacing: 1.5px; }
+        p { margin-bottom: 1.5rem; font-size: 1.15rem; opacity: 0.9; }
+        strong { color: white; font-weight: 600; }
+
+        /* --- HEADER --- */
+        header {
+            padding: 3rem 0;
+            background: #111;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+        .progress-bar {
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        h1.main-title {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--force-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 42, 109, 0.3);
+        }
+
+        /* --- CONTAINER --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+        section { margin-bottom: 6rem; }
+        .section-title {
+            font-size: 2.2rem;
+            border-left: 5px solid var(--force-red);
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        /* --- VISUALS: CASIMIR ANIMATION --- */
+        .visual-box {
+            background: #0a0a0f;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0; 
+            margin: 2rem 0;
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Le conteneur de l'expérience */
+        .experiment-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Les Plaques */
+        .plate {
+            width: 15px;
+            height: 200px;
+            background: linear-gradient(90deg, #444, #888, #444);
+            position: absolute;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            border: 1px solid #555;
+        }
+        .plate-left { left: 30%; }
+        .plate-right { right: 30%; }
+
+        /* Les Ondes Extérieures (CHAOS) */
+        .zone-chaos {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 30%;
+            overflow: hidden;
+            opacity: 0.4;
+        }
+        .chaos-left { left: 0; }
+        .chaos-right { right: 0; }
+
+        .wave-chaos {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                var(--accent-purple) 10px,
+                var(--accent-purple) 12px
+            );
+            animation: chaosMove 4s linear infinite;
+        }
+        .wave-chaos-2 {
+            background: repeating-linear-gradient(
+                -60deg,
+                transparent,
+                transparent 20px,
+                #5e2a84 20px,
+                #5e2a84 24px
+            );
+            animation: chaosMove 3s linear infinite reverse;
+        }
+
+        /* Les Ondes Intérieures (CALME/RÉSONANCE) */
+        .zone-calm {
+            position: absolute;
+            left: 30%; right: 30%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* CODE CORRIGÉ POUR L'ONDE STATIONNAIRE */
+        .standing-wave {
+            width: 100%;
+            height: 100px;
+            /* SVG ajusté pour une onde unique et étirée */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q 25 0 50 50 T 100 50' stroke='%2300f5d4' fill='transparent' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+            
+            /* CORRECTION ICI : ÉTIRAGE ET NON RÉPÉTITION */
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            
+            filter: drop-shadow(0 0 5px var(--accent-cyan));
+            opacity: 0.9;
+            
+            /* Animation de vibration */
+            animation: vibration 0.1s infinite alternate ease-in-out;
+        }
+        /* FIN DU CODE CORRIGÉ POUR L'ONDE */
+
+
+        /* Les Flèches de Force */
+        .force-arrow {
+            position: absolute;
+            top: 50%;
+            color: var(--force-red);
+            font-size: 3rem;
+            font-weight: bold;
+            z-index: 20;
+            text-shadow: 0 0 10px var(--force-red);
+            animation: push 1s infinite alternate ease-in-out;
+        }
+        /* CORRECTION ICI : Suppression du 'content' qui entrait en conflit avec l'HTML */
+        .arrow-l { left: 22%; } 
+        .arrow-r { right: 22%; }
+
+
+        /* ANIMATIONS */
+        @keyframes chaosMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+        @keyframes vibration {
+            0% { transform: scaleY(1); opacity: 0.5; }
+            100% { transform: scaleY(1.2); opacity: 1; }
+        }
+        @keyframes push {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(10px); }
+        }
+
+        /* --- CALLOUTS --- */
+        .callout {
+            border-left: 5px solid var(--accent-cyan);
+            background: rgba(0, 245, 212, 0.05);
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .info-tag {
+            display: inline-block;
+            background: var(--force-red);
+            color: black;
+            font-weight: bold;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: #000;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" style="
+    /* Positionnement */
+    position: fixed; top: 25px; left: 25px; z-index: 9999;
+    /* Design de base */
+    background: rgba(0, 245, 212, 0.2); /* Fond semi-transparent Cyan */
+    border: 1px solid rgba(0, 245, 212, 0.5); /* Bordure Cyan */
+    border-radius: 30px;
+    padding: 10px 18px;
+    color: #00f5d4;
+    text-decoration: none;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    backdrop-filter: blur(8px); /* Effet verre dépoli */
+    transition: all 0.2s ease;
+" onmouseover="this.style.background='rgba(0, 245, 212, 1)'; this.style.color='#000'; this.style.boxShadow='0 0 15px #00f5d4';" 
+   onmouseout="this.style.background='rgba(0, 245, 212, 0.2)'; this.style.color='#00f5d4'; this.style.boxShadow='none';">
+   ← Menu Accueil
+</a>
+
+    <header>
+        <p class="progress-bar">PROJET : L'ÉCUME DE L'ESPACE-TEMPS | 🟠 ARTICLE 4 / 8</p>
+        <h1 class="main-title">La Preuve par la Pression : L'Effet Casimir</h1>
+        <p style="margin-top: 1rem; color: #aaa;">Quand le "rien" devient assez fort pour déplacer le métal.</p>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2 class="section-title">1. Scepticisme Légitime</h2>
+            <p>Jusqu'à présent, nous avons parlé de "banque d'énergie", de "crédit quantique" et de particules "hors-la-loi" invisibles. Un esprit critique est en droit de demander : <em>"Est-ce que tout ça n'est pas juste une belle construction mathématique ?"</em></p>
+            <p>Si on ne peut pas voir les particules virtuelles, comment être sûr qu'elles existent ? La réponse est venue en 1948 grâce au physicien **Hendrik Casimir**. Il a prédit que si le vide est plein, alors il doit exercer une **pression mécanique**.</p>
+        </section>
+
+        <section>
+            <h2 class="section-title">2. L'Expérience des Plaques</h2>
+            <p>Imaginez deux plaques de métal parfaitement polies, placées face à face dans le vide absolu, à une distance minuscule (quelques nanomètres).</p>
+            <ul>
+                <li>Selon la physique classique : Il ne se passe rien. Pas de charges, pas de gravité, pas d'air. Force zéro.</li>
+                <li>Selon la QED : Les plaques vont s'attirer.</li>
+            </ul>
+
+            <div class="visual-box">
+                <div class="experiment-stage">
+                    <div class="zone-chaos chaos-left">
+                        <div class="wave-chaos"></div>
+                        <div class="wave-chaos-2"></div>
+                        <p style="position:absolute; bottom:10px; left:10px; color:var(--accent-purple); font-size:0.8rem;">HAUTE PRESSION</p>
+                    </div>
+
+                    <div class="force-arrow arrow-l">→</div>
+
+                    <div class="plate plate-left"></div>
+
+                    <div class="zone-calm">
+                        <div class="standing-wave"></div>
+                    </div>
+
+                    <div class="plate plate-right"></div>
+
+                    <div class="force-arrow arrow-r">←</div>
+
+                    <div class="zone-chaos chaos-right">
+                        <div class="wave-chaos"></div>
+                        <div class="wave-chaos-2"></div>
+                        <p style="position:absolute; bottom:10px; right:10px; color:var(--accent-purple); font-size:0.8rem;">HAUTE PRESSION</p>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; color: #888; font-size: 0.9rem; margin-top: -10px;">Figure 4.1 : La pression extérieure (violet) écrase les plaques vers le centre (cyan).</p>
+        </section>
+
+        <section>
+            <h2 class="section-title">3. Pourquoi ça pousse ? (Le secret de la Guitare)</h2>
+            <div class="callout">
+                <span class="info-tag">CONCEPT CLÉ</span><br>
+                Ce n'est pas qu'il y a "moins de particules" au sens strict, c'est une question de **longueur d'onde**.
+            </div>
+            <p>Les particules virtuelles se comportent comme des **ondes**. Comme sur une corde de guitare, une onde ne peut exister entre deux murs que si elle "rentre" parfaitement (si elle a un nœud à chaque extrémité). On appelle ça un **mode de résonance**.</p>
+            
+            <p><strong>À l'extérieur des plaques :</strong> L'espace est infini. Toutes les longueurs d'ondes sont permises (toutes les "notes"). Il y a une infinité de modes possibles. La pression est maximale.</p>
+            
+            <p><strong>À l'intérieur :</strong> L'espace est confiné. Les grandes ondes ne rentrent pas. Beaucoup de "notes" sont interdites. Il y a moins de modes possibles.</p>
+            
+            <p><strong>Résultat :</strong> La pression à l'extérieur est plus forte que la pression à l'intérieur ($P_{ext} > P_{int}$). Le vide pousse les plaques l'une contre l'autre !</p>
+        </section>
+
+        <section>
+            <h2 class="section-title">4. De la Théorie à la Réalité</h2>
+            <p>Cette force est minuscule (équivalente au poids d'un grain de sable), mais elle a été mesurée avec précision en **1997** par Steve Lamoreaux. Les résultats correspondent exactement aux prédictions de la théorie quantique.</p>
+            <p>L'Effet Casimir est la preuve irréfutable que le **vide contient de l'énergie**. Une énergie qui, même si elle est virtuelle en moyenne, peut avoir des effets mécaniques réels sur la matière tangible. C'est la confirmation la plus spectaculaire de l'existence des particules virtuelles.</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <div style="
+    display: flex; 
+    justify-content: space-between; 
+    gap: 20px; 
+    margin: 4rem auto 2rem auto; /* Marge supérieure pour séparer du texte */
+    padding: 2rem 0;
+    max-width: 900px;
+">
+    <a href="article3.html" style="
+        text-decoration: none;
+        color: #888;
+        border: 1px solid #444;
+        padding: 10px 20px;
+        border-radius: 30px;
+        transition: 0.3s;
+    " onmouseover="this.style.borderColor='white'; this.style.color='white'" 
+      onmouseout="this.style.borderColor='#444'; this.style.color='#888'">
+      ← Précédent
+    </a>
+
+    <a href="article5.html" style="
+        text-decoration: none;
+        color: white;
+        background: var(--accent-cyan, #00f5d4);
+        color: #000;
+        font-weight: bold;
+        padding: 10px 30px;
+        border-radius: 30px;
+        box-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+        transition: 0.3s;
+    " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 25px rgba(0, 245, 212, 0.6)'" 
+      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 15px rgba(0, 245, 212, 0.3)'">
+      Suivant →
+    </a>
+</div>
+    </footer>
+
+</body>
+</html>
